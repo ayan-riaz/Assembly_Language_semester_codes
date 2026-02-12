@@ -1,0 +1,57 @@
+TITLE LAB 8 TASK 2
+.STACK 100H
+.DATA
+NUMBERS DB 58H,37H,96H,45H,25H  ; ARRAY OF NUMBERS TO SORT
+.CODE
+MAIN PROC
+    MOV AX, @DATA
+    MOV DS, AX
+    
+    LEA SI, NUMBERS              ; LOAD ADDRESS OF NUMBERS INTO SI
+    MOV CX, 4                    ; OUTER LOOP COUNTER (N-1 PASSES FOR BUBBLE SORT)
+    
+OUTERLOOP:
+    PUSH CX                      ; SAVE OUTER LOOP COUNTER
+    LEA SI, NUMBERS              ; RESET SI TO START OF ARRAY
+    MOV CX, 4                    ; INNER LOOP COUNTER (REMAINING COMPARISONS)
+    
+INNERLOOP:
+    MOV AL, [SI]                 ; LOAD CURRENT ELEMENT
+    MOV DI, SI
+    INC DI                       ; POINT DI TO THE NEXT ELEMENT
+    CMP AL, [DI]                 ; COMPARE CURRENT AND NEXT ELEMENT
+    JBE NOSWAP                   ; IF ALREADY IN ORDER, SKIP SWAPPING
+    
+    ; SWAP CURRENT AND NEXT ELEMENT
+    MOV DL, [DI]
+    MOV [DI], AL
+    MOV [SI], DL
+    
+NOSWAP:
+    INC SI                       ; MOVE TO THE NEXT PAIR
+    LOOP INNERLOOP               ; REPEAT FOR THE REST OF THE ARRAY
+    
+    POP CX                       ; RESTORE OUTER LOOP COUNTER
+    LOOP OUTERLOOP               ; REPEAT PASSES UNTIL FULLY SORTED
+    
+    ; DISPLAY SORTED NUMBERS
+    LEA BX, NUMBERS              ; LOAD ADDRESS OF NUMBERS INTO BX
+    MOV CX, 5                    ; NUMBER OF ELEMENTS TO DISPLAY
+    
+DISPLAY:
+    MOV DL, [BX]                 ; LOAD ELEMENT INTO DL
+    MOV AH, 2                    ; FUNCTION TO DISPLAY CHARACTER
+    INT 21H                      ; CALL DOS INTERRUPT
+    INC BX                       ; MOVE TO NEXT ELEMENT
+    LOOP DISPLAY                 ; REPEAT FOR ALL ELEMENTS
+    
+    ; EXIT PROGRAM
+    MOV AH, 4CH
+    INT 21H
+    
+MAIN ENDP
+END MAIN
+
+
+    
+    

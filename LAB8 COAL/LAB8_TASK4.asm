@@ -1,0 +1,25 @@
+TITLE LAB 8 TASK 4
+.MODEL SMALL
+.STACK 100H       
+.DATA
+FIRST_NAME DB "syed ayan riaz"    ;DECLARING VARIABLE AND ASSIGN STRING 
+.CODE
+MAIN PROC
+    MOV AX,@DATA                  ;INITIALIZING DATA SEGMENT
+    MOV DS,AX
+    
+    MOV SI,OFFSET FIRST_NAME      ;MOVING FIRST_NAME IN SI CHARACTOR BY CHARACTOR
+    MOV CX,14                     ;ITERATION TO 14
+    LOOP1:                        ;LABEL
+    MOV DL,[SI]                   ;MOVING SI IN DL TO DISPLAY
+    SUB DL,32                     ;SUBTRACTING DL WITH 32 TO GET UPPER CASE 
+    MOV AH,2                      ;FUNCTION 2 USE TO DISPLAY CHARACTOR
+    INT 21H                       ;INVOKE INTRUPT
+    INC SI                        ;INCREASING SI TO DISPLAY
+    LOOP LOOP1                    ;LOOP BACK TO LABEL TO DISPLAY NEXT CHARACTOR
+    
+    MOV AH,4CH                    ;TERMINATE PROGRAM
+    INT 21H                       ;INVOKE INTRUPT
+        
+    MAIN ENDP
+END MAIN
